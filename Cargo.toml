@@ -1,0 +1,20 @@
+[package]
+name = "candle-bug-2-rope-no-bwd"
+version = "0.1.0"
+edition = "2021"
+description = "Reproducer for huggingface/candle Bug #2: rotary_emb::rope severs autograd (apply_op3_no_bwd)"
+license = "Apache-2.0 OR MIT"
+publish = false
+
+# Per C5: git-rev pin, not crates.io version. Commit 7c7a8c570e is the
+# "Bump candle version to 0.10.2" commit (PR #3441, 2026-04-01).
+[dependencies]
+candle-core = { git = "https://github.com/huggingface/candle", rev = "7c7a8c570e6a16ea24cc30a7501c8ffbbdb51680", default-features = false }
+candle-nn = { git = "https://github.com/huggingface/candle", rev = "7c7a8c570e6a16ea24cc30a7501c8ffbbdb51680", default-features = false }
+
+[features]
+default = []
+
+[[bin]]
+name = "bug-2-repro"
+path = "src/main.rs"
